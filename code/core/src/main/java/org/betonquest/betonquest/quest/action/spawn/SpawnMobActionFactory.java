@@ -35,7 +35,7 @@ public class SpawnMobActionFactory implements PlayerActionFactory, PlayerlessAct
      */
     public SpawnMobActionFactory() {
         this.entityTypeParser = new DecoratableArgumentParser<>(new EnumParser<>(EntityType.class))
-                .validate(type -> type.getEntityClass() != null && Mob.class.isAssignableFrom(type.getEntityClass()),
+                .validate(type -> type.getEntityClass() != null && !Mob.class.isAssignableFrom(type.getEntityClass()),
                         "EntityType '%s' is not a mob");
     }
 
